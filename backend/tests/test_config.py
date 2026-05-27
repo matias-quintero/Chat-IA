@@ -39,3 +39,8 @@ def test_origins_list_parses_multiple_origins():
 def test_origins_list_strips_whitespace():
     s = Settings(_env_file=None, allowed_origins=" http://localhost:5173 , http://localhost:3000 ")
     assert s.origins_list == ["http://localhost:5173", "http://localhost:3000"]
+
+
+def test_openrouter_model_default():
+    s = Settings(_env_file=None)
+    assert s.openrouter_model == "anthropic/claude-3-haiku"

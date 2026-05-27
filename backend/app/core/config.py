@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     sqlite_url: str = "sqlite:///./app.db"
     pg_dsn: str = ""
     openrouter_api_key: str = ""
+    openrouter_model: str = "anthropic/claude-3-haiku"
     allowed_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
 

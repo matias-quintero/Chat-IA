@@ -1,0 +1,42 @@
+# PRD-001: DB Analytics Chatbot — Story Board
+
+**PRD**: [PRD.md](./PRD.md)
+**Epic Branch**: `epic/PRD-001-db-analytics-chatbot` (base: `main`)
+**Status**: active
+
+## Progress
+
+0/9 stories done — 0%
+
+## Stories
+
+All stories commit on the epic branch `epic/PRD-001-db-analytics-chatbot`. No per-story branches.
+
+| ID | Title | Type | Status | Complexity | Plan | Commit |
+|----|-------|------|--------|------------|------|--------|
+| STORY-001 | Backend environment setup — config, SQLite engine, PostgreSQL placeholder | technical | ⬜ todo | small | — | — |
+| STORY-002 | Session and Message SQLAlchemy models + repositories | technical | ⬜ todo | small | — | — |
+| STORY-003 | Sessions REST API — CRUD endpoints | feature | ⬜ todo | medium | — | — |
+| STORY-004 | Agent tools — list_tables, get_table_metadata, execute_query with security validation | feature | ⬜ todo | large | — | — |
+| STORY-005 | pydantic-ai agent definition with system prompt and tools | feature | ⬜ todo | medium | — | — |
+| STORY-006 | Chat service and POST /api/v1/chat endpoint | feature | ⬜ todo | medium | — | — |
+| STORY-007 | Frontend routing, API layer, and session list page | feature | ⬜ todo | medium | — | — |
+| STORY-008 | Chat page with message history, send message, and message bubbles | feature | ⬜ todo | medium | — | — |
+| STORY-009 | Error handling, loading states, and delete session in UI | enhancement | ⬜ todo | small | — | — |
+
+## Status Icons
+- ⬜ todo
+- 🟡 in-progress
+- ✅ done
+- 🔴 blocked
+
+## Dependencies
+
+- STORY-002 blocked by STORY-001
+- STORY-003 blocked by STORY-002
+- STORY-004 blocked by STORY-001
+- STORY-005 blocked by STORY-004
+- STORY-006 blocked by STORY-003, STORY-005
+- STORY-007 blocked by STORY-003
+- STORY-008 blocked by STORY-006, STORY-007
+- STORY-009 blocked by STORY-008

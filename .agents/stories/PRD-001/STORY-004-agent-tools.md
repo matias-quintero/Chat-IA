@@ -7,17 +7,17 @@ type: feature
 priority: high
 complexity: large
 phase: 2 - Agent pydantic-ai
-status: todo
+status: done
 labels: [backend, agent, security, postgresql]
 epic_branch: epic/PRD-001-db-analytics-chatbot
-plan: null
-report: null
-commit: null
+plan: .agents/plans/PRD-001/completed/STORY-004-agent-tools.plan.md
+report: .agents/reports/PRD-001/STORY-004-agent-tools.report.md
+commit: 4e2c36c
 depends_on: [STORY-001]
 blocks: [STORY-005]
 skills: []
 created: 2026-05-26
-updated: 2026-05-26
+updated: 2026-05-27
 ---
 
 # STORY-004: Agent tools — list_tables, get_table_metadata, execute_query with security validation

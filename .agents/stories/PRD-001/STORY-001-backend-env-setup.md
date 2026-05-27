@@ -7,17 +7,17 @@ type: technical
 priority: high
 complexity: small
 phase: 1 - Backend foundation
-status: todo
+status: done
 labels: [backend, config, infra]
 epic_branch: epic/PRD-001-db-analytics-chatbot
-plan: null
-report: null
-commit: null
+plan: .agents/plans/PRD-001/completed/STORY-001-backend-env-setup.plan.md
+report: .agents/reports/PRD-001/STORY-001-backend-env-setup.report.md
+commit: TBD
 depends_on: []
 blocks: [STORY-002, STORY-004]
 skills: []
 created: 2026-05-26
-updated: 2026-05-26
+updated: 2026-05-27
 ---
 
 # STORY-001: Backend environment setup — config, SQLite engine, PostgreSQL placeholder

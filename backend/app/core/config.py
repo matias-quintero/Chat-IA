@@ -6,8 +6,10 @@ class Settings(BaseSettings):
     app_name: str = "FastAPI Template"
     app_version: str = "0.1.0"
     debug: bool = False
-    database_url: str = "sqlite:///./app.db"
-    allowed_origins: str = "http://localhost:3000"
+    sqlite_url: str = "sqlite:///./app.db"
+    pg_dsn: str = ""
+    openrouter_api_key: str = ""
+    allowed_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
 
     @field_validator("allowed_origins", mode="before")

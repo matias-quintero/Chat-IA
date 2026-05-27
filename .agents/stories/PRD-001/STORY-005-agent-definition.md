@@ -7,17 +7,17 @@ type: feature
 priority: high
 complexity: medium
 phase: 2 - Agent pydantic-ai
-status: todo
+status: done
 labels: [backend, agent, llm]
 epic_branch: epic/PRD-001-db-analytics-chatbot
-plan: null
-report: null
-commit: null
+plan: .agents/plans/PRD-001/completed/STORY-005-agent-definition.plan.md
+report: .agents/reports/PRD-001/STORY-005-agent-definition.report.md
+commit: e0c91d5
 depends_on: [STORY-004]
 blocks: [STORY-006]
 skills: []
 created: 2026-05-26
-updated: 2026-05-26
+updated: 2026-05-27
 ---
 
 # STORY-005: pydantic-ai agent definition with system prompt and tools

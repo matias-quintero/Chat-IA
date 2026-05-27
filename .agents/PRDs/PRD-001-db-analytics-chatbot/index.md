@@ -3,11 +3,11 @@
 **PRD**: [PRD.md](./PRD.md)
 **Epic Branch**: `epic/PRD-001-db-analytics-chatbot` (base: `main`)
 **Status**: active
-**Updated**: 2026-05-27 (STORY-007 done)
+**Updated**: 2026-05-27 (STORY-008 done)
 
 ## Progress
 
-7/9 stories done — 78%
+8/9 stories done — 89%
 
 ## Stories
 
@@ -22,7 +22,7 @@ All stories commit on the epic branch `epic/PRD-001-db-analytics-chatbot`. No pe
 | STORY-005 | pydantic-ai agent definition with system prompt and tools | feature | ✅ done | medium | [plan](../../plans/PRD-001/completed/STORY-005-agent-definition.plan.md) | e0c91d5 |
 | STORY-006 | Chat service and POST /api/v1/chat endpoint | feature | ✅ done | medium | [plan](../../plans/PRD-001/completed/STORY-006-chat-endpoint.plan.md) | 92fbdf1 |
 | STORY-007 | Frontend routing, API layer, and session list page | feature | ✅ done | medium | [plan](../../plans/PRD-001/completed/STORY-007-frontend-sessions-page.plan.md) | e12d402 |
-| STORY-008 | Chat page with message history, send message, and message bubbles | feature | ⬜ todo | medium | — | — |
+| STORY-008 | Chat page with message history, send message, and message bubbles | feature | ✅ done | medium | [plan](../../plans/PRD-001/completed/STORY-008-chat-page.plan.md) | 987c52a |
 | STORY-009 | Error handling, loading states, and delete session in UI | enhancement | ⬜ todo | small | — | — |
 
 ## Status Icons

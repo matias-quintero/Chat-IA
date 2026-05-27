@@ -3,16 +3,16 @@ story: STORY-009
 prd: PRD-001
 plan: .agents/plans/PRD-001/completed/STORY-009-error-handling-polish.plan.md
 epic_branch: epic/PRD-001-db-analytics-chatbot
-commit: TBD
+commit: 8a723c4
 status: COMPLETE
 completed: 2026-05-27
 ---
 
 # Implementation Report — STORY-009: Error handling, loading states, and delete session in UI
 
-**Plan**: `.agents/plans/PRD-001/STORY-009-error-handling-polish.plan.md`
+**Plan**: `.agents/plans/PRD-001/completed/STORY-009-error-handling-polish.plan.md`
 **Epic Branch**: `epic/PRD-001-db-analytics-chatbot`
-**Commit**: TBD
+**Commit**: `8a723c4`
 
 ## Summary
 

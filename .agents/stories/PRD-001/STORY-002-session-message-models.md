@@ -7,12 +7,12 @@ type: technical
 priority: high
 complexity: small
 phase: 1 - Backend foundation
-status: in-progress
+status: done
 labels: [backend, models, database]
 epic_branch: epic/PRD-001-db-analytics-chatbot
-plan: .agents/plans/PRD-001/STORY-002-session-message-models.plan.md
-report: null
-commit: null
+plan: .agents/plans/PRD-001/completed/STORY-002-session-message-models.plan.md
+report: .agents/reports/PRD-001/STORY-002-session-message-models.report.md
+commit: 94970bf
 depends_on: [STORY-001]
 blocks: [STORY-003]
 skills: []

@@ -7,17 +7,17 @@ type: technical
 priority: high
 complexity: small
 phase: 1 - Backend foundation
-status: todo
+status: in-progress
 labels: [backend, models, database]
 epic_branch: epic/PRD-001-db-analytics-chatbot
-plan: null
+plan: .agents/plans/PRD-001/STORY-002-session-message-models.plan.md
 report: null
 commit: null
 depends_on: [STORY-001]
 blocks: [STORY-003]
 skills: []
 created: 2026-05-26
-updated: 2026-05-26
+updated: 2026-05-27
 ---
 
 # STORY-002: Session and Message SQLAlchemy models + repositories

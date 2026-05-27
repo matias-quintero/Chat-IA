@@ -6,7 +6,7 @@
 
 ## Progress
 
-1/9 stories done — 11%
+1/9 stories done — 11% (1 in-progress)
 
 ## Stories
 
@@ -15,7 +15,7 @@ All stories commit on the epic branch `epic/PRD-001-db-analytics-chatbot`. No pe
 | ID | Title | Type | Status | Complexity | Plan | Commit |
 |----|-------|------|--------|------------|------|--------|
 | STORY-001 | Backend environment setup — config, SQLite engine, PostgreSQL placeholder | technical | ✅ done | small | [plan](../../plans/PRD-001/completed/STORY-001-backend-env-setup.plan.md) | 162420a |
-| STORY-002 | Session and Message SQLAlchemy models + repositories | technical | ⬜ todo | small | — | — |
+| STORY-002 | Session and Message SQLAlchemy models + repositories | technical | 🟡 in-progress | small | [plan](../../plans/PRD-001/STORY-002-session-message-models.plan.md) | — |
 | STORY-003 | Sessions REST API — CRUD endpoints | feature | ⬜ todo | medium | — | — |
 | STORY-004 | Agent tools — list_tables, get_table_metadata, execute_query with security validation | feature | ⬜ todo | large | — | — |
 | STORY-005 | pydantic-ai agent definition with system prompt and tools | feature | ⬜ todo | medium | — | — |

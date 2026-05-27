@@ -5,6 +5,8 @@ from app.core.config import settings
 from app.core.database import Base, engine
 from app.core.middleware import LoggingMiddleware
 from app.core import pg_database  # noqa: F401
+from app.models.session import Session  # noqa: F401
+from app.models.message import Message  # noqa: F401
 from app.routers import pais as pais_router
 
 Base.metadata.create_all(bind=engine)

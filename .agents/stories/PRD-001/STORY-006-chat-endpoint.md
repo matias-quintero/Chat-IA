@@ -7,17 +7,17 @@ type: feature
 priority: high
 complexity: medium
 phase: 2 - Agent pydantic-ai
-status: todo
+status: in-progress
 labels: [backend, api, agent, sessions]
 epic_branch: epic/PRD-001-db-analytics-chatbot
-plan: null
+plan: .agents/plans/PRD-001/STORY-006-chat-endpoint.plan.md
 report: null
 commit: null
 depends_on: [STORY-003, STORY-005]
 blocks: [STORY-008]
 skills: []
 created: 2026-05-26
-updated: 2026-05-26
+updated: 2026-05-27
 ---
 
 # STORY-006: Chat service and POST /api/v1/chat endpoint

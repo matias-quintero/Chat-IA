@@ -8,6 +8,7 @@ from app.core import pg_database  # noqa: F401
 from app.models.session import Session  # noqa: F401
 from app.models.message import Message  # noqa: F401
 from app.routers import pais as pais_router
+from app.routers import sessions as sessions_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -28,6 +29,7 @@ app.add_middleware(
 )
 
 app.include_router(pais_router.router, prefix="/api/v1")
+app.include_router(sessions_router.router, prefix="/api/v1")
 
 
 @app.get("/health")

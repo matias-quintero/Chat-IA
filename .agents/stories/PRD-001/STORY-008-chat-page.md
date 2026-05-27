@@ -10,7 +10,7 @@ phase: 3 - Frontend React
 status: todo
 labels: [frontend, chat, ui]
 epic_branch: epic/PRD-001-db-analytics-chatbot
-plan: null
+plan: .agents/plans/PRD-001/STORY-008-chat-page.plan.md
 report: null
 commit: null
 depends_on: [STORY-006, STORY-007]

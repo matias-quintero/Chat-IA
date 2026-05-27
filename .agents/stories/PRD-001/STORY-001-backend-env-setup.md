@@ -12,7 +12,7 @@ labels: [backend, config, infra]
 epic_branch: epic/PRD-001-db-analytics-chatbot
 plan: .agents/plans/PRD-001/completed/STORY-001-backend-env-setup.plan.md
 report: .agents/reports/PRD-001/STORY-001-backend-env-setup.report.md
-commit: TBD
+commit: 162420a
 depends_on: []
 blocks: [STORY-002, STORY-004]
 skills: []

@@ -2,8 +2,9 @@ import { useState, useEffect } from "react"
 import { useNavigate } from "react-router"
 import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import SessionList from "@/components/SessionList"
-import { getSessions, createSession } from "@/lib/api"
+import { getSessions, createSession, deleteSession } from "@/lib/api"
 
 export default function Home() {
   const [sessions, setSessions] = useState([])
@@ -27,6 +28,11 @@ export default function Home() {
     }
   }
 
+  async function handleDeleteSession(id) {
+    await deleteSession(id)
+    setSessions((prev) => prev.filter((s) => s.id !== id))
+  }
+
   return (
     <div className="max-w-2xl mx-auto py-8 px-4 space-y-6">
       <div className="flex items-center justify-between">
@@ -36,9 +42,15 @@ export default function Home() {
           Nueva sesión
         </Button>
       </div>
-      {loading && <p className="text-sm text-muted-foreground">Cargando sesiones...</p>}
+      {loading && (
+        <div className="flex flex-col gap-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-16 w-full" />
+          ))}
+        </div>
+      )}
       {error && <p className="text-sm text-destructive">{error}</p>}
-      {!loading && !error && <SessionList sessions={sessions} />}
+      {!loading && !error && <SessionList sessions={sessions} onDelete={handleDeleteSession} />}
     </div>
   )
 }

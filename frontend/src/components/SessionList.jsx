@@ -1,6 +1,6 @@
 import SessionCard from "@/components/SessionCard"
 
-export default function SessionList({ sessions }) {
+export default function SessionList({ sessions, onDelete }) {
   if (sessions.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
@@ -11,7 +11,7 @@ export default function SessionList({ sessions }) {
   return (
     <div className="flex flex-col gap-3">
       {sessions.map((session) => (
-        <SessionCard key={session.id} session={session} />
+        <SessionCard key={session.id} session={session} onDelete={onDelete} />
       ))}
     </div>
   )

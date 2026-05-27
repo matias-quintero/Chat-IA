@@ -13,7 +13,6 @@ export default function ChatPage() {
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
-  const [error, setError] = useState(null)
 
   useEffect(() => {
     getSession(sessionId)
@@ -23,8 +22,16 @@ export default function ChatPage() {
       })
       .catch((err) => {
         if (err.message === "HTTP 404") setNotFound(true)
-        else setError("No se pudo cargar la sesión.")
-        setMessages([])
+        else {
+          setMessages([
+            {
+              id: `temp-err-init-${Date.now()}`,
+              role: "error",
+              content: "No se pudo cargar la sesión.",
+              created_at: new Date().toISOString(),
+            },
+          ])
+        }
       })
       .finally(() => setLoading(false))
   }, [sessionId])
@@ -43,7 +50,6 @@ export default function ChatPage() {
     setMessages((prev) => [...prev, userMsg])
     setInput("")
     setLoading(true)
-    setError(null)
 
     try {
       const data = await sendMessage(Number(sessionId), text)
@@ -57,8 +63,15 @@ export default function ChatPage() {
     } catch (err) {
       if (err.message === "HTTP 404") setNotFound(true)
       else {
-        setError("Error al enviar el mensaje. Intenta de nuevo.")
-        setMessages((prev) => prev.filter((m) => m.id !== userMsg.id))
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `temp-err-${Date.now()}`,
+            role: "error",
+            content: "No se pudo procesar tu pregunta. Intenta de nuevo.",
+            created_at: new Date().toISOString(),
+          },
+        ])
       }
     } finally {
       setLoading(false)
@@ -94,12 +107,6 @@ export default function ChatPage() {
           {session?.name ?? "Sesión"}
         </h1>
       </header>
-
-      {error && (
-        <div className="px-4 py-2 text-xs text-destructive bg-destructive/10 border-b border-destructive/20">
-          {error}
-        </div>
-      )}
 
       <ChatWindow messages={messages} />
 

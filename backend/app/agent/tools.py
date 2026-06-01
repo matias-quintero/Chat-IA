@@ -29,65 +29,76 @@ def _validate_query(query: str) -> str:
     m = _FORBIDDEN_KW.search(query)
     if m:
         raise ValueError(f"Forbidden keyword '{m.group().upper()}' is not allowed")
-    if ";" in query:
-        raise ValueError("Semicolons (';') are not allowed in queries")
+    query = query.rstrip(";").rstrip()
     if "LIMIT" not in query.upper():
         query = f"{query} LIMIT 500"
     return query
 
 
-async def list_tables() -> list[str]:
+async def list_tables() -> list[str] | str:
     """Return the names of all tables in the public schema of the Northwind PostgreSQL database, ordered alphabetically."""
-    async with pg_engine.connect() as conn:
-        result = await conn.execute(
-            text(
-                "SELECT table_name FROM information_schema.tables "
-                "WHERE table_schema = 'public' ORDER BY table_name"
+    try:
+        async with pg_engine.connect() as conn:
+            result = await conn.execute(
+                text(
+                    "SELECT table_name FROM information_schema.tables "
+                    "WHERE table_schema = 'public' ORDER BY table_name"
+                )
             )
-        )
-        return [row[0] for row in result.fetchall()]
+            return [row[0] for row in result.fetchall()]
+    except Exception as e:
+        return f"Database error: {e}"
 
 
-async def get_table_metadata(table_name: str) -> dict[str, dict]:
+async def get_table_metadata(table_name: str) -> dict[str, dict] | str:
     """Return column metadata for a given Northwind table as {column_name: {type, nullable, primary_key}}."""
-    async with pg_engine.connect() as conn:
-        result = await conn.execute(
-            text("""
-                SELECT
-                    c.column_name,
-                    c.data_type,
-                    c.is_nullable,
-                    CASE WHEN kcu.column_name IS NOT NULL THEN true ELSE false END AS is_primary_key
-                FROM information_schema.columns c
-                LEFT JOIN information_schema.table_constraints tc
-                    ON tc.table_schema = 'public'
-                    AND tc.table_name  = c.table_name
-                    AND tc.constraint_type = 'PRIMARY KEY'
-                LEFT JOIN information_schema.key_column_usage kcu
-                    ON kcu.constraint_name = tc.constraint_name
-                    AND kcu.column_name    = c.column_name
-                WHERE c.table_schema = 'public' AND c.table_name = :table_name
-                ORDER BY c.ordinal_position
-            """),
-            {"table_name": table_name},
-        )
-        return {
-            row.column_name: {
-                "type": row.data_type,
-                "nullable": row.is_nullable == "YES",
-                "primary_key": bool(row.is_primary_key),
+    try:
+        async with pg_engine.connect() as conn:
+            result = await conn.execute(
+                text("""
+                    SELECT
+                        c.column_name,
+                        c.data_type,
+                        c.is_nullable,
+                        CASE WHEN kcu.column_name IS NOT NULL THEN true ELSE false END AS is_primary_key
+                    FROM information_schema.columns c
+                    LEFT JOIN information_schema.table_constraints tc
+                        ON tc.table_schema = 'public'
+                        AND tc.table_name  = c.table_name
+                        AND tc.constraint_type = 'PRIMARY KEY'
+                    LEFT JOIN information_schema.key_column_usage kcu
+                        ON kcu.constraint_name = tc.constraint_name
+                        AND kcu.column_name    = c.column_name
+                    WHERE c.table_schema = 'public' AND c.table_name = :table_name
+                    ORDER BY c.ordinal_position
+                """),
+                {"table_name": table_name},
+            )
+            return {
+                row.column_name: {
+                    "type": row.data_type,
+                    "nullable": row.is_nullable == "YES",
+                    "primary_key": bool(row.is_primary_key),
+                }
+                for row in result.fetchall()
             }
-            for row in result.fetchall()
-        }
+    except Exception as e:
+        return f"Database error: {e}"
 
 
-async def execute_query(query: str) -> list[dict]:
+async def execute_query(query: str) -> list[dict] | str:
     """Execute a read-only SELECT query against the Northwind PostgreSQL database. Returns up to 500 rows as a list of dicts. Only SELECT statements are permitted."""
-    safe_query = _validate_query(query)
-    async with pg_engine.begin() as conn:
-        await conn.execute(text("SET LOCAL statement_timeout = '10000'"))
-        result = await conn.execute(text(safe_query))
-        return [dict(row._mapping) for row in result.fetchall()]
+    try:
+        safe_query = _validate_query(query)
+    except ValueError as e:
+        return str(e)
+    try:
+        async with pg_engine.begin() as conn:
+            await conn.execute(text("SET LOCAL statement_timeout = '10000'"))
+            result = await conn.execute(text(safe_query))
+            return [dict(row._mapping) for row in result.fetchall()]
+    except Exception as e:
+        return f"SQL error: {e}"
 
 
 list_tables_tool = Tool(list_tables)
